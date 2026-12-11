@@ -33,9 +33,9 @@ SAMPLE_PROJECT = {
     "work": ["[Scope item 1]", "[Scope item 2]", "[Scope item 3]"],
     "equipment": ["[Equipment brand and model, only if confirmed]"],
     "photos": [
-        {"src": "/img/hvac-illustration.svg", "alt": "Illustration of an outdoor heat pump unit", "w": 800, "h": 600,
+        {"src": "/img/hvac-ai.webp", "alt": "AI-generated illustrative image of a heat pump outdoor unit", "w": 960, "h": 720,
          "caption": "[Photo caption: before]", "illustration": True},
-        {"src": "/img/solar-illustration.svg", "alt": "Illustration of solar panels on a roof", "w": 800, "h": 600,
+        {"src": "/img/solar-ai.webp", "alt": "AI-generated illustrative image of solar panels on a roof", "w": 960, "h": 720,
          "caption": "[Photo caption: after]", "illustration": True},
     ],
 }

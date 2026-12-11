@@ -109,14 +109,14 @@ def child_path(c):
 
 
 # Photos. Only the roof before/after set are photographs (supplied by the owner;
-# provenance to be confirmed). Everything else is an illustration and is labeled so.
+# provenance to be confirmed). Everything else is an AI-generated illustrative image and is labeled so.
 PHOTOS = {
     "roof": {"src": "/img/roof-after-wide.webp", "srcset": "/img/roof-after-wide-360.webp 360w, /img/roof-after-wide.webp 618w",
              "w": 618, "h": 464, "alt": "Newly replaced asphalt shingle roof", "illustration": False},
-    "hvac": {"src": "/img/hvac-illustration.svg", "srcset": "", "w": 800, "h": 600,
-             "alt": "Illustration of an outdoor heat pump unit", "illustration": True},
-    "solar": {"src": "/img/solar-illustration.svg", "srcset": "", "w": 800, "h": 600,
-              "alt": "Illustration of solar panels on a house roof", "illustration": True},
+    "hvac": {"src": "/img/hvac-ai.webp", "srcset": "/img/hvac-ai-480.webp 480w, /img/hvac-ai.webp 960w", "w": 960, "h": 720,
+             "alt": "AI-generated illustrative image of a ductless heat pump outdoor unit beside a house", "illustration": True},
+    "solar": {"src": "/img/solar-ai.webp", "srcset": "/img/solar-ai-480.webp 480w, /img/solar-ai.webp 960w", "w": 960, "h": 720,
+              "alt": "AI-generated illustrative image of a New England home with rooftop solar panels", "illustration": True},
 }
 
 
@@ -124,7 +124,7 @@ def figure(key, cls="", sizes="(min-width: 960px) 360px, 100vw", lazy=True, capt
     p = PHOTOS[key]
     ss = f' srcset="{p["srcset"]}" sizes="{sizes}"' if p["srcset"] else ""
     ld = ' loading="lazy" decoding="async"' if lazy else ' fetchpriority="high"'
-    tag = '<span class="tag">Illustration</span>' if p["illustration"] else ""
+    tag = '<span class="tag">AI-generated image</span>' if p["illustration"] else ""
     cap = f"<figcaption>{caption}</figcaption>" if caption else ""
     return (f'<figure class="media {cls}"><img src="{p["src"]}"{ss} alt="{e(p["alt"])}" width="{p["w"]}" height="{p["h"]}"{ld}>'
             f'{tag}{cap}</figure>')
@@ -575,7 +575,7 @@ def build_blog():
 # ------------------------------------------------------------------ projects
 def project_card(x):
     ph = x["photos"][0]
-    tag = '<span class="tag">Illustration</span>' if ph.get("illustration") else ""
+    tag = '<span class="tag">AI-generated image</span>' if ph.get("illustration") else ""
     return (f'<li class="card"><a class="card-link" href="/projects/{x["slug"]}/"><figure class="media"><img src="{ph["src"]}" alt="{e(ph["alt"])}" width="{ph["w"]}" height="{ph["h"]}" loading="lazy" decoding="async">{tag}</figure>'
             f'<div class="card-body"><span class="post-cat">{e(PILLAR[x["service"]]["name"])} · {e(x["town"])}, MA</span><h3>{e(x["title"])}</h3>'
             f'<p>{e(x["summary"])}</p><span class="more">View project {ico("arrow")}</span></div></a></li>')
@@ -586,7 +586,7 @@ def project_page(x, sample=False):
     p = PILLAR[x["service"]]
     trail = [("Home", "/"), ("Projects", "/projects/"), (x["title"], path)]
     photos = "".join(f'<figure class="media"><img src="{ph["src"]}" alt="{e(ph["alt"])}" width="{ph["w"]}" height="{ph["h"]}" loading="lazy" decoding="async">'
-                     + ('<span class="tag">Illustration</span>' if ph.get("illustration") else "") + f'<figcaption>{e(ph.get("caption", ""))}</figcaption></figure>' for ph in x["photos"])
+                     + ('<span class="tag">AI-generated image</span>' if ph.get("illustration") else "") + f'<figcaption>{e(ph.get("caption", ""))}</figcaption></figure>' for ph in x["photos"])
     facts = [("Service", f'<a href="{x["service_page"]}">{e(x["service_label"])}</a>'), ("Town", f'{e(x["town"])}, MA'), ("Completed", e(x["completed"]))]
     if x.get("equipment"):
         facts.append(("Equipment", "<br>".join(e(q) for q in x["equipment"])))
