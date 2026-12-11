@@ -1,0 +1,36 @@
+# Lumio Builders
+
+> Roofing, heating & cooling (heat pumps), and solar & battery installation in Woburn, MA and nearby communities.
+
+## Roofing
+- [Roofing](https://www.lumiobuilders.com/roofing/)
+- [Roof Replacement](https://www.lumiobuilders.com/roofing/roof-replacement/)
+- [Roof Repair](https://www.lumiobuilders.com/roofing/roof-repair/)
+- [Storm Damage](https://www.lumiobuilders.com/roofing/storm-damage/)
+
+## Heating & Cooling
+- [Heating & Cooling](https://www.lumiobuilders.com/hvac/)
+- [Heat Pumps & Mini-Splits](https://www.lumiobuilders.com/hvac/heat-pumps/)
+- [Mass Save Rebates](https://www.lumiobuilders.com/hvac/mass-save-rebates/)
+- [AC Installation](https://www.lumiobuilders.com/hvac/ac-installation/)
+- [AC Repair](https://www.lumiobuilders.com/hvac/ac-repair/)
+
+## Solar & Battery
+- [Solar & Battery](https://www.lumiobuilders.com/solar/)
+- [Solar Panel Installation](https://www.lumiobuilders.com/solar/solar-panel-installation/)
+- [Battery Storage](https://www.lumiobuilders.com/solar/solar-battery-storage/)
+- [Roof + Solar](https://www.lumiobuilders.com/solar/solar-and-roofing/)
+- [Solar Incentives](https://www.lumiobuilders.com/solar/smart-incentives/)
+
+## Guides
+- [The SMART Solar Program in Massachusetts: What to Know](https://www.lumiobuilders.com/blog/smart-solar-program-massachusetts/)
+- [Mass Save Heat Pump Rebates: A Homeowner's Guide](https://www.lumiobuilders.com/blog/mass-save-heat-pump-rebates-guide/)
+- [Roof Repair or Replacement? 7 Signs It's Time for a New Roof](https://www.lumiobuilders.com/blog/roof-repair-or-replacement/)
+- [What Affects the Cost of a Roof Replacement?](https://www.lumiobuilders.com/blog/roof-replacement-cost/)
+- [Storm Damage and Your Roof: How to File an Insurance Claim](https://www.lumiobuilders.com/blog/roof-storm-damage-insurance-claim/)
+- [AC Not Cooling? 8 Things to Check Before You Call an HVAC Tech](https://www.lumiobuilders.com/blog/ac-not-cooling/)
+- [Heat Pump vs. Central AC: Which Is Right for Your Home?](https://www.lumiobuilders.com/blog/heat-pump-vs-ac/)
+- [How Often Should You Service Your HVAC System?](https://www.lumiobuilders.com/blog/hvac-maintenance-schedule/)
+- [Is Solar Worth It in 2026? An Honest Homeowner's Guide](https://www.lumiobuilders.com/blog/is-solar-worth-it/)
+- [Should You Replace Your Roof Before Installing Solar Panels?](https://www.lumiobuilders.com/blog/new-roof-before-solar/)
+- [Solar Battery Storage: Do You Need a Battery?](https://www.lumiobuilders.com/blog/solar-battery-storage-guide/)

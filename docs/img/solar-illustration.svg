@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Solar panels installed on a home roof under the sun">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3036"/><stop offset="1" stop-color="#15181b"/></linearGradient>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc94d"/><stop offset=".5" stop-color="#e9a93a"/><stop offset="1" stop-color="#b37a1c"/></linearGradient>
+<linearGradient id="pv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b4a5c"/><stop offset="1" stop-color="#1c2532"/></linearGradient>
+<radialGradient id="glow" cx="620" cy="140" r="260" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffc94d" stop-opacity=".45"/><stop offset="1" stop-color="#ffc94d" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="800" height="600" fill="url(#sky)"/>
+<rect width="800" height="600" fill="url(#glow)"/>
+<circle cx="620" cy="140" r="62" fill="url(#g)"/>
+<g stroke="#ffc94d" stroke-width="6" stroke-linecap="round" opacity=".8">
+<path d="M620 46v-22M620 256v-22M526 140h-22M736 140h-22M554 74l-15-15M701 221l-15-15M686 74l15-15M539 221l15-15"/>
+</g>
+<polygon points="80,380 360,190 640,380" fill="#30363c"/>
+<polygon points="120,380 360,218 600,380 600,560 120,560" fill="#1f2327"/>
+<polygon points="60,392 360,182 660,392 640,404 360,208 80,404" fill="#3d444b"/>
+<g transform="translate(360 214)">
+<g fill="url(#pv)" stroke="#8fa6bf" stroke-width="2">
+<polygon points="-196,150 -116,96 -70,128 -150,182"/><polygon points="-110,92 -30,38 16,70 -64,124"/>
+<polygon points="-140,190 -60,136 -14,168 -94,222"/><polygon points="-54,132 26,78 72,110 -8,164"/>
+<polygon points="-24,34 0,18 80,72 56,88" transform="translate(30 0)"/>
+</g>
+<g stroke="#ffc94d" stroke-width="1.5" opacity=".55">
+<path d="M-156 123l46 32M-70 65l46 32M-100 163l46 32M-14 105l46 32"/>
+</g>
+</g>
+<rect x="320" y="440" width="80" height="120" rx="6" fill="#30363c"/>
+<rect x="170" y="430" width="90" height="70" rx="6" fill="#ffc94d" opacity=".85"/>
+<rect x="460" y="430" width="90" height="70" rx="6" fill="#ffc94d" opacity=".85"/>
+<path d="M215 430v70M170 465h90M505 430v70M460 465h90" stroke="#1f2327" stroke-width="5"/>
+<rect x="0" y="560" width="800" height="40" fill="#0f1113"/>
+</svg>

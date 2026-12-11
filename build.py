@@ -39,7 +39,7 @@ CONFIG = {
     "ga4_id": "",                # e.g. "G-XXXXXXX"  (add with a consent banner if required)
     # ---- hosting ----
     "host": "github-pages",      # "github-pages" or "netlify"
-    "web3forms_key": "",         # GitHub Pages only: public access key from web3forms.com (delivers to the owner's email)
+    "web3forms_key": "81644512-d9b1-4901-b178-ef073bfb18e8",         # GitHub Pages only: public access key from web3forms.com (delivers to the owner's email)
     "gsc_verification": "",
 }
 C = CONFIG
