@@ -341,15 +341,53 @@ def service_schema(name, desc, path, kind):
             "description": loc_tokens(desc), "url": url(path), "provider": {"@id": url("/#business")}, "areaServed": area_served()}
 
 
-def ba_slider(caption=True):
-    cap = ('<figcaption>Roof replacement, before and after. Drag the handle or use the arrow keys to compare.</figcaption>' if caption else "")
-    return ('<figure class="ba-figure"><div class="ba" style="--pos:50%">'
-            '<img class="ba-after" src="/img/roof-after.webp" srcset="/img/roof-after-360.webp 360w, /img/roof-after.webp 618w" sizes="(min-width: 960px) 420px, 100vw" alt="After: new asphalt shingle roof" width="618" height="824" loading="lazy" decoding="async">'
-            '<img class="ba-before" src="/img/roof-before.webp" srcset="/img/roof-before-360.webp 360w, /img/roof-before.webp 618w" sizes="(min-width: 960px) 420px, 100vw" alt="Before: worn roof prior to replacement" width="618" height="824" loading="lazy" decoding="async">'
+BA_PAIRS = {
+    "roof": {"before": "/img/roof-before.webp", "after": "/img/roof-after.webp", "w": 618, "h": 824,
+             "before_set": "/img/roof-before-360.webp 360w, /img/roof-before.webp 618w", "after_set": "/img/roof-after-360.webp 360w, /img/roof-after.webp 618w",
+             "before_alt": "Before: worn roof prior to replacement", "after_alt": "After: new asphalt shingle roof",
+             "label": "Roof replacement", "ai": False},
+    "roof-wide": {"before": "/img/roof-before-wide.webp", "after": "/img/roof-after-wide.webp", "w": 618, "h": 464,
+             "before_set": "/img/roof-before-wide-360.webp 360w, /img/roof-before-wide.webp 618w", "after_set": "/img/roof-after-wide-360.webp 360w, /img/roof-after-wide.webp 618w",
+             "before_alt": "Before: worn roof prior to replacement", "after_alt": "After: new asphalt shingle roof",
+             "label": "Roof replacement", "ai": False},
+    "hvac": {"before": "/img/hvac-before-ai.webp", "after": "/img/hvac-ai.webp", "w": 960, "h": 720,
+             "before_set": "/img/hvac-before-ai-480.webp 480w, /img/hvac-before-ai.webp 960w", "after_set": "/img/hvac-ai-480.webp 480w, /img/hvac-ai.webp 960w",
+             "before_alt": "AI-generated example, before: an old window air conditioner on a house",
+             "after_alt": "AI-generated example, after: a ductless heat pump outdoor unit on the same wall",
+             "label": "Heat pump upgrade (AI-generated example)", "ai": True},
+    "solar": {"before": "/img/solar-before-ai.webp", "after": "/img/solar-ai.webp", "w": 960, "h": 720,
+              "before_set": "/img/solar-before-ai-480.webp 480w, /img/solar-before-ai.webp 960w", "after_set": "/img/solar-ai-480.webp 480w, /img/solar-ai.webp 960w",
+              "before_alt": "AI-generated example, before: a house with a plain shingle roof",
+              "after_alt": "AI-generated example, after: the same house with rooftop solar panels and a home battery",
+              "label": "Solar + battery (AI-generated example)", "ai": True},
+}
+
+
+def ba_slider(key="roof", caption=True, sizes="(min-width: 960px) 420px, 100vw"):
+    b = BA_PAIRS[key]
+    cap = (f'<figcaption>{e(b["label"])}, before and after. Drag the handle or use the arrow keys to compare.</figcaption>' if caption else "")
+    ai = '<span class="ba-ai" aria-hidden="true">AI-generated image</span>' if b["ai"] else ""
+    return (f'<figure class="ba-figure"><div class="ba" style="--pos:50%;aspect-ratio:{b["w"]} / {b["h"]}">'
+            f'<img class="ba-after" src="{b["after"]}" srcset="{b["after_set"]}" sizes="{sizes}" alt="{e(b["after_alt"])}" width="{b["w"]}" height="{b["h"]}" loading="lazy" decoding="async">'
+            f'<img class="ba-before" src="{b["before"]}" srcset="{b["before_set"]}" sizes="{sizes}" alt="{e(b["before_alt"])}" width="{b["w"]}" height="{b["h"]}" loading="lazy" decoding="async">'
             f'<span class="ba-line" aria-hidden="true"></span><span class="ba-handle" aria-hidden="true">{ico("drag")}</span>'
             '<span class="ba-tag ba-tag--before" aria-hidden="true">Before</span><span class="ba-tag ba-tag--after" aria-hidden="true">After</span>'
-            '<input type="range" min="0" max="100" value="50" step="1" aria-label="Before and after comparison: amount of the before photo shown" aria-valuetext="50% before"></div>'
+            f'{ai}<input type="range" min="0" max="100" value="50" step="1" aria-label="{e(b["label"])}: amount of the before image shown" aria-valuetext="50% before"></div>'
             f'{cap}</figure>')
+
+
+WORK_ITEMS = [
+    ("roof-wide", "Roof replacement", "Full roof replacement: worn roofing removed and a new asphalt shingle roof installed.", "/roofing/roof-replacement/", "Roof replacement"),
+    ("hvac", "Heat pump upgrade", "Illustrative example of replacing an old window AC with a ductless heat pump that heats and cools. AI-generated image, not a Lumio job.", "/hvac/heat-pumps/", "Heat pumps"),
+    ("solar", "Solar + battery", "Illustrative example of adding rooftop solar panels and a home battery. AI-generated image, not a Lumio job.", "/solar/solar-battery-storage/", "Solar + battery"),
+]
+
+
+def work_cards(h="h3"):
+    sizes = "(min-width: 960px) 360px, (min-width: 640px) 50vw, 100vw"
+    out = "".join(f'<li class="card work-card">{ba_slider(k, caption=False, sizes=sizes)}<div class="card-body"><{h}>{e(t)}</{h}><p>{e(d)}</p>'
+                  f'<a class="text-link more" href="{u}">{e(lnk)} {ico("arrow")}</a></div></li>' for k, t, d, u, lnk in WORK_ITEMS)
+    return f'<ul class="cards cards--3 work-cards">{out}</ul>'
 
 
 def service_cards():
@@ -471,11 +509,8 @@ def featured_projects():
         cards = "".join(project_card(p) for p in real)
         inner = f'<ul class="cards cards--3">{cards}</ul>'
     else:
-        inner = (f'<div class="split split--project">{ba_slider()}<div class="prose"><h3>Roof replacement</h3>'
-                 '<p>Full roof replacement: worn roofing removed and a new asphalt shingle roof installed.</p>'
-                 '<p class="muted">Detailed local project write-ups, with the town, the original problem, the work done and the equipment used, are being added. '
-                 'Ask us for references from jobs near you.</p>'
-                 f'<p><a class="text-link" href="/projects/">See projects {ico("arrow")}</a></p></div></div>')
+        inner = (work_cards() + '<p class="muted work-note">Detailed local project write-ups, with the town, the original problem, the work done and the equipment used, are being added. '
+                 'Ask us for references from jobs near you.</p>')
     return (f'<section class="band" aria-labelledby="projects-title"><div class="wrap"><div class="section-head section-head--row">'
             f'<h2 id="projects-title">Recent work</h2><a href="/projects/">All projects {ico("arrow")}</a></div>{inner}</div></section>')
 
@@ -520,7 +555,7 @@ def related_projects_band(pillar_key):
 def build_pillar(p):
     path = f'/{p["slug"]}/'
     trail = [("Home", "/"), (p["name"], path)]
-    media = ba_slider() if p["key"] == "roofing" else figure(p["photo"], "media--side", "(min-width: 960px) 340px, 100vw")
+    media = ba_slider({"roofing": "roof", "hvac": "hvac", "solar": "solar"}.get(p["key"], "roof"), sizes="(min-width: 960px) 340px, 100vw")
     kids = "".join(f'<li class="card card--text"><a class="card-link" href="{child_path(c)}"><div class="card-body"><h3>{e(c["name"])}</h3>'
                    f'<p>{e(loc_tokens(c["lede"]))}</p><span class="more">Learn more {ico("arrow")}</span></div></a></li>' for c in KIDS[p["key"]])
     body = (f'<section class="band" aria-labelledby="svc-list-title"><div class="wrap"><h2 id="svc-list-title">{e(p["name"])} services</h2><ul class="cards cards--{min(len(KIDS[p["key"]]), 4)}">{kids}</ul></div></section>'
@@ -607,11 +642,8 @@ def build_projects():
     if PROJECTS:
         inner = f'<ul class="cards cards--3">{"".join(project_card(x) for x in PROJECTS)}</ul>'
     else:
-        inner = (f'<div class="split split--project">{ba_slider()}<div class="prose"><h2>Roof replacement</h2>'
-                 '<p>Full roof replacement: worn roofing removed and a new asphalt shingle roof installed.</p>'
-                 '<h2>More projects coming</h2><p>We are adding detailed write-ups of local jobs: the town, the original problem, the work done, the equipment used, and photos taken with the homeowner\'s permission.</p>'
-                 '<p>Want to see similar work near you? Ask us for references when you request an estimate.</p>'
-                 '<p>Services: <a href="/roofing/roof-replacement/">roof replacement</a> · <a href="/hvac/heat-pumps/">heat pumps</a> · <a href="/solar/solar-battery-storage/">solar + battery</a></p></div></div>')
+        inner = (work_cards("h2") + '<div class="prose work-note"><h2>More projects coming</h2><p>We are adding detailed write-ups of local jobs: the town, the original problem, the work done, the equipment used, and photos taken with the homeowner\'s permission.</p>'
+                 '<p>Want to see similar work near you? Ask us for references when you request an estimate.</p></div>')
     body = f'<section class="band"><div class="wrap">{inner}</div></section>'
     page("/projects/", "Roofing, Heat Pump & Solar Projects | Woburn, MA",
          "Roofing, heat pump and solar projects by Lumio Builders in Woburn, MA and nearby communities: the problem, the work done and photos.",

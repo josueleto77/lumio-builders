@@ -296,3 +296,11 @@ p { margin: 0 0 1em; }
 
 /* Netlify free-plan badge: keep it above the mobile action bar so it never covers a button */
 @media (max-width: 1023px) { #nl-badge-frame { bottom: calc(var(--bar-h) + 8px) !important; } }
+
+/* ---------- recent work: before/after cards */
+.work-card { display: flex; flex-direction: column; }
+.work-card .ba { border-radius: 0; max-height: none; }
+.work-card .ba-figure { margin: 0; }
+.work-card .card-body h2 { font-size: 1.25rem; }
+.ba-ai { position: absolute; left: 10px; bottom: 10px; background: rgba(255,255,255,.94); color: var(--ink); font-size: .75rem; font-weight: 600; padding: 3px 8px; border-radius: 4px; pointer-events: none; }
+.work-note { margin-top: 20px; }
