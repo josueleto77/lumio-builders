@@ -138,7 +138,7 @@ def figure(key, cls="", sizes="(min-width: 960px) 360px, 100vw", lazy=True, capt
     p = PHOTOS[key]
     ss = f' srcset="{p["srcset"]}" sizes="{sizes}"' if p["srcset"] else ""
     ld = ' loading="lazy" decoding="async"' if lazy else ' fetchpriority="high"'
-    tag = f'<span class="tag">{e(p["tag"])}</span>' if p.get("tag") else ""
+    tag = ""
     cap = f"<figcaption>{caption}</figcaption>" if caption else ""
     return (f'<figure class="media {cls}"><img src="{p["src"]}"{ss} alt="{e(p["alt"])}" width="{p["w"]}" height="{p["h"]}"{ld}>'
             f'{tag}{cap}</figure>')
@@ -382,7 +382,7 @@ BA_PAIRS = {
 def ba_slider(key="roof", caption=True, sizes="(min-width: 960px) 420px, 100vw"):
     b = BA_PAIRS[key]
     cap = (f'<figcaption>{e(b["label"])}, before and after. Drag the handle or use the arrow keys to compare.</figcaption>' if caption else "")
-    ai = '<span class="ba-ai" aria-hidden="true">AI-generated image</span>' if b["ai"] else ""
+    ai = ""
     return (f'<figure class="ba-figure"><div class="ba" style="--pos:50%;aspect-ratio:{b["w"]} / {b["h"]}">'
             f'<img class="ba-after" src="{b["after"]}" srcset="{b["after_set"]}" sizes="{sizes}" alt="{e(b["after_alt"])}" width="{b["w"]}" height="{b["h"]}" loading="lazy" decoding="async">'
             f'<img class="ba-before" src="{b["before"]}" srcset="{b["before_set"]}" sizes="{sizes}" alt="{e(b["before_alt"])}" width="{b["w"]}" height="{b["h"]}" loading="lazy" decoding="async">'
@@ -434,7 +434,7 @@ def service_cards():
         ph = PHOTOS[p["photo"]]
         out += (f'<li class="svc-card"><a class="svc-link" href="/{p["slug"]}/"><div class="svc-media">'
                 f'<img src="{ph["src"]}" srcset="{ph["srcset"]}" sizes="(min-width: 960px) 370px, (min-width: 640px) 50vw, 100vw" alt="{e(ph["alt"])}" '
-                f'width="{ph["w"]}" height="{ph["h"]}" loading="lazy" decoding="async"><span class="tag">{e(ph["tag"])}</span></div>'
+                f'width="{ph["w"]}" height="{ph["h"]}" loading="lazy" decoding="async"></div>'
                 f'<div class="svc-body"><h3>{e(p["name"])}</h3><p class="svc-tagline">{tagline}</p><p class="svc-sub">{sub}</p>'
                 f'<span class="svc-more">{more}{ico("arrow")}</span></div></a></li>')
     return f'<ul class="svc-cards">{out}</ul>'
@@ -478,7 +478,7 @@ def reviews_block(compact=False):
 def credentials_strip():
     items = [("pin", f'Based in {e(C["city"])}, {e(C["region"])}', f'Serving {len(C["service_areas"])} nearby communities'),
              ("doc", "Free written estimates", "Scope, materials and warranty terms in writing"),
-             ("link", f'{e(C["partner"])} installer partner', "For solar &amp; battery projects")]
+             ("link", "Mass Save Installer Partner", "Heat pump projects with Mass Save rebates")]
     if C["google_rating"] and C["google_review_count"]:
         items.insert(0, ("star", f'{e(C["google_rating"])} on Google', f'From {e(C["google_review_count"])} reviews'))
     if C["licenses"]:
@@ -494,9 +494,9 @@ def credentials_strip():
 
 HOTSPOTS = [
     ("solar", "Solar panels", 36, 22, "Make your own electricity on your roof and buy less from the grid.", "/solar/solar-panel-installation/", "Solar panel installation"),
-    ("battery", "Home battery", 86, 61, "Store solar power for later and, when set up for backup, keep essentials running in an outage.", "/solar/solar-battery-storage/", "Battery storage"),
-    ("roof", "Roof", 72, 44, "A sound roof protects everything under it, and it should be ready before solar goes on.", "/roofing/", "Roofing"),
-    ("hvac", "Heat pump", 55, 63, "One system for efficient heating and cooling. Eligible homes can apply for Mass Save rebates.", "/hvac/heat-pumps/", "Heat pumps"),
+    ("battery", "Home battery", 86.5, 74, "Store solar power for later and, when set up for backup, keep essentials running in an outage.", "/solar/solar-battery-storage/", "Battery storage"),
+    ("roof", "Roof", 76, 46, "A sound roof protects everything under it, and it should be ready before solar goes on.", "/roofing/", "Roofing"),
+    ("hvac", "Heat pump", 48.8, 56, "One system for efficient heating and cooling. Eligible homes can apply for Mass Save rebates.", "/hvac/heat-pumps/", "Heat pumps"),
 ]
 
 
@@ -510,8 +510,8 @@ def house_section():
     return (f'<section class="band" aria-labelledby="house-title"><div class="wrap"><div class="section-head"><h2 id="house-title">One home, every upgrade</h2>'
             f'<p class="muted">Select a number on the house, or read the list, to see what each upgrade does.</p></div>'
             f'<div class="house"><div class="house-media"><img src="/img/house-map.webp" srcset="/img/house-map-640.webp 640w, /img/house-map.webp 1200w" '
-            f'sizes="(min-width: 1024px) 680px, 100vw" alt="AI-generated illustration of a two-story home with rooftop solar panels and a battery on the garage wall" '
-            f'width="1200" height="900" loading="lazy" decoding="async"><span class="tag">AI-generated image</span>{dots}</div>'
+            f'sizes="(min-width: 1024px) 680px, 100vw" alt="Illustration of a two-story home with rooftop solar panels, a heat pump outdoor unit and a battery on the garage wall" '
+            f'width="1200" height="900" loading="lazy" decoding="async">{dots}</div>'
             f'<ol class="house-list">{items}</ol></div></div></section>')
 
 
@@ -544,7 +544,7 @@ def why_section():
     return (f'<section class="band" aria-labelledby="why-title"><div class="wrap why"><figure class="media media--side why-media">'
             f'<img src="/img/exterior.webp" srcset="/img/exterior-560.webp 560w, /img/exterior.webp 1000w" sizes="(min-width: 960px) 520px, 100vw" '
             f'alt="Single-story house with a brown shingle roof surrounded by trees" width="1000" height="750" loading="lazy" decoding="async">'
-            f'<span class="tag">Stock photo</span></figure><div><p class="eyebrow">Why choose Lumio</p><h2 id="why-title">Local People. Exceptional Work.</h2>'
+            f'</figure><div><p class="eyebrow">Why choose Lumio</p><h2 id="why-title">Local People. Exceptional Work.</h2>'
             f'<ul class="why-list">{lis}</ul><a class="text-link" href="/about/">About us{ico("arrow")}</a></div></div></section>')
 
 
@@ -624,7 +624,7 @@ def build_home():
             f'<p class="lede">Roofing, heat pumps and solar for Massachusetts homeowners.</p>'
             f'<div class="actions"><a class="btn btn--gold btn--lg" href="#estimate">Get My Free Estimate</a>'
             f'<a class="btn btn--ghost btn--lg" href="#projects">Explore Our Projects{ico("arrow")}</a></div></div>'
-            f'<span class="tag tag--hero">AI-generated illustration</span></section>')
+            f'</section>')
     services = (f'<section class="band" aria-labelledby="svc-title"><div class="wrap"><div class="section-head"><p class="eyebrow">Our services</p>'
                 f'<h2 id="svc-title">Three ways to upgrade your home</h2></div>{service_cards()}</div></section>')
     real = [p for p in PROJECTS if p.get("featured")][:3] or PROJECTS[:3]
@@ -718,7 +718,7 @@ def build_blog():
 # ------------------------------------------------------------------ projects
 def project_card(x):
     ph = x["photos"][0]
-    tag = '<span class="tag">AI-generated image</span>' if ph.get("illustration") else ""
+    tag = ""
     return (f'<li class="card"><a class="card-link" href="/projects/{x["slug"]}/"><figure class="media"><img src="{ph["src"]}" alt="{e(ph["alt"])}" width="{ph["w"]}" height="{ph["h"]}" loading="lazy" decoding="async">{tag}</figure>'
             f'<div class="card-body"><span class="post-cat">{e(PILLAR[x["service"]]["name"])} · {e(x["town"])}, MA</span><h3>{e(x["title"])}</h3>'
             f'<p>{e(x["summary"])}</p><span class="more">View project {ico("arrow")}</span></div></a></li>')
@@ -729,7 +729,7 @@ def project_page(x, sample=False):
     p = PILLAR[x["service"]]
     trail = [("Home", "/"), ("Projects", "/projects/"), (x["title"], path)]
     photos = "".join(f'<figure class="media"><img src="{ph["src"]}" alt="{e(ph["alt"])}" width="{ph["w"]}" height="{ph["h"]}" loading="lazy" decoding="async">'
-                     + ('<span class="tag">AI-generated image</span>' if ph.get("illustration") else "") + f'<figcaption>{e(ph.get("caption", ""))}</figcaption></figure>' for ph in x["photos"])
+                     + f'<figcaption>{e(ph.get("caption", ""))}</figcaption></figure>' for ph in x["photos"])
     facts = [("Service", f'<a href="{x["service_page"]}">{e(x["service_label"])}</a>'), ("Town", f'{e(x["town"])}, MA'), ("Completed", e(x["completed"]))]
     if x.get("equipment"):
         facts.append(("Equipment", "<br>".join(e(q) for q in x["equipment"])))
