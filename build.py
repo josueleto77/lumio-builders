@@ -785,17 +785,37 @@ def build_static():
         lic = "<h2>Licenses</h2><ul>" + "".join(f"<li>{e(k)}: <strong>{e(v)}</strong></li>" for k, v in C["licenses"]) + "</ul>"
         if C["insurance"]:
             lic += f"<p>{e(C['insurance'])}.</p>"
-    simple("/about/", "About Lumio Builders | Roofing, HVAC & Solar in Woburn, MA",
-           "About Lumio Builders, a Woburn, MA contractor for roofing, heat pumps and solar with battery backup, and how our Massive solar partnership works.",
-           "About Lumio Builders", f'A {e(C["city"])}-based contractor for roofs, heating &amp; cooling, and solar &amp; battery.', "About",
-           f'<h2>Who we are</h2><p>Lumio Builders is based in {e(C["city"])}, {e(C["region"])}. We focus on three things: roofing, heating &amp; cooling with heat pumps, '
-           'and solar with battery backup. Because these systems meet on the roof and at the electrical panel, it helps to plan them together.</p>'
+    simple("/about/", "About Lumio Builders | Family-Owned Roofing, HVAC & Solar in Woburn, MA",
+           "Lumio Builders is a family-owned, Christian home improvement company in Woburn, MA, with more than six years in roofing, heating & cooling and solar.",
+           "About Lumio Builders", f'A family-owned, Christian company with more than six years in the industry, serving homeowners from {e(C["city"])}, {e(C["region"])}.', "About",
+           '<h2>Our story</h2>'
+           f'<p>Lumio Builders is a family-owned home improvement company based in {e(C["city"])}, Massachusetts. For more than six years, our family has worked in the '
+           'roofing, heating and cooling, and solar industry, helping homeowners protect their homes, stay comfortable through every New England season and take '
+           'control of their energy costs.</p>'
+           '<p>We started with a simple commitment: do honest, careful work and treat every customer like family. That commitment has not changed. Lumio is still run '
+           'by a family, so when you call us you speak with people who know your project, care about the result and stand behind their work.</p>'
+           '<h2>Faith and values</h2>'
+           '<p>We are a Christian, family-run business, and our faith guides the way we work every day. It shows in how we treat people: with honesty, respect and '
+           'integrity. We say what we will do, we do what we said, and we care for every home as if it belonged to our own family.</p>'
+           '<ul><li><strong>Integrity.</strong> Straight answers, clear written estimates and no pressure to buy.</li>'
+           '<li><strong>Respect.</strong> For your time, your home and your budget, with a clean, organized job site.</li>'
+           '<li><strong>Excellence.</strong> Quality materials and careful workmanship on every project, large or small.</li>'
+           '<li><strong>Service.</strong> We stay reachable after the job is done, because our relationship does not end with the last invoice.</li></ul>'
+           '<h2>Your satisfaction comes first</h2>'
+           '<p>Our goal is not just to finish a project. It is to leave you fully satisfied with the work and with the experience of working with us. That starts by '
+           'listening to what you need. We inspect before we recommend, explain your options in plain language, and tell you when a repair is enough instead of a '
+           'replacement.</p>'
+           '<p>Every estimate is in writing and states the scope, the materials or equipment, and the warranty terms. We keep you informed from the first visit to '
+           'the final walkthrough, and if you have a concern at any point, we listen and work with you to resolve it.</p>'
+           '<h2>What we do</h2>'
+           '<p>We focus on three services: <a href="/roofing/">roofing</a>, <a href="/hvac/">heating &amp; cooling with heat pumps</a>, and '
+           '<a href="/solar/">solar with battery backup</a>. Because these systems meet on the roof and at the electrical panel, we help you plan them together, '
+           'so each upgrade supports the next.</p>'
            + lic +
-           '<h2>How we work</h2><ul><li>We inspect before we recommend, and we tell you when a repair is enough.</li>'
-           '<li>Written estimates that state the scope, materials or equipment, and warranty terms.</li>'
-           '<li>Before you hire any contractor, including us, ask for license numbers and a certificate of insurance and check them.</li></ul>'
+           '<p>Before you hire any contractor, including us, ask for license numbers and a certificate of insurance and check them.</p>'
            + roles +
            f'<h2>Reviews</h2>{reviews_block()}'
+           f'<h2>Let’s work together</h2><p>It would be an honor to earn your trust. <a href="#estimate">Request a free estimate</a> or call us at <a href="tel:{C["phone_e164"]}">{e(C["phone"])}</a>, and a member of our family will help you plan the next step for your home.</p>'
            f'<h2>Not affiliated</h2><p>{e(C["name"])} is not affiliated with other businesses that use the name “Lumio”.</p>',
            [business_schema()])
     simple("/reviews/", "Reviews | Lumio Builders, Woburn, MA",
