@@ -24,7 +24,6 @@ CONFIG = {
     # Towns currently listed on the live site. Owner to confirm (OWNER-CHECKLIST.md).
     "service_areas": ["Woburn", "Burlington", "Wilmington", "Winchester", "Reading", "Stoneham",
                       "Lexington", "Arlington", "Medford", "Melrose", "Wakefield", "Billerica"],
-    "partner": "Massive",
     "google_profile_url": "https://share.google/88RZ2T9Xj2z8traSF",
     # ---- leave empty until verified ----
     "email": "",                 # public email (mailbox must exist)
@@ -52,7 +51,7 @@ SERVICES = ["Roofing", "Heating & Cooling", "Solar & Battery", "Roof + Solar", "
 
 def loc_tokens(s):
     return (s.replace("{in_city}", f" in {C['city']}, {C['region']}").replace("{area}", C["city"])
-             .replace("{partner}", C["partner"]).replace("{reviewed}", REVIEWED))
+             .replace("{reviewed}", REVIEWED))
 
 
 def url(path):
@@ -573,11 +572,14 @@ def areas_section():
 def business_schema():
     s = {"@context": "https://schema.org", "@type": ["HomeAndConstructionBusiness", "RoofingContractor", "HVACBusiness"],
          "@id": url("/#business"), "name": C["name"], "url": url("/"), "logo": url("/img/logo.png"), "image": url("/img/og-image.png"),
-         "telephone": C["phone_e164"],
+         "telephone": C["phone_e164"], "priceRange": "Free estimates",
+         "geo": {"@type": "GeoCoordinates", "latitude": 42.4793, "longitude": -71.1523},
          "address": {"@type": "PostalAddress", "addressLocality": C["city"], "addressRegion": C["region"], "addressCountry": "US"},
          "areaServed": area_served(),
          "description": f"Roofing, heating & cooling, and solar & battery installation in {C['city']}, {C['region']} and nearby communities.",
-         "knowsAbout": ["Roof replacement", "Roof repair", "Heat pumps", "Ductless mini-splits", "Solar panel installation", "Battery storage"]}
+         "knowsAbout": ["Roof replacement", "Roof repair", "Heat pumps", "Ductless mini-splits", "Mass Save heat pump rebates", "Solar panel installation", "Battery storage"]}
+    if C["google_profile_url"]:
+        s["sameAs"] = [C["google_profile_url"]]
     if C["email"]:
         s["email"] = C["email"]
     if C["hours"]:
@@ -619,8 +621,8 @@ def build_home():
     hero = (f'<section class="hero" aria-labelledby="hero-title"><picture class="hero-bg">'
             f'<img src="/img/hero-home-1280.webp" srcset="/img/hero-home-960.webp 960w, /img/hero-home-1280.webp 1280w, /img/hero-home.webp 1672w" sizes="100vw" '
             f'alt="AI-generated illustration of a white colonial home with black solar panels on the roof" width="1672" height="941" fetchpriority="high" decoding="async"></picture>'
-            f'<div class="wrap hero-inner"><p class="eyebrow">Roofing · Heat pumps · Solar in {e(C["city"])}, {e(C["region"])}</p>'
-            f'<h1 id="hero-title">Upgrade Your Home. <span>Elevate Your Comfort.</span></h1>'
+            f'<div class="wrap hero-inner"><h1 id="hero-title"><span class="hero-kicker">Roofing, Heat Pumps &amp; Solar in {e(C["city"])}, {e(C["region"])}</span>'
+            f'Upgrade Your Home. <span>Elevate Your Comfort.</span></h1>'
             f'<p class="lede">Roofing, heat pumps and solar for Massachusetts homeowners.</p>'
             f'<div class="actions"><a class="btn btn--gold btn--lg" href="#estimate">Get My Free Estimate</a>'
             f'<a class="btn btn--ghost btn--lg" href="#projects">Explore Our Projects{ico("arrow")}</a></div></div>'
@@ -631,7 +633,7 @@ def build_home():
     recent = (f'<section class="band" aria-labelledby="recent-title"><div class="wrap"><h2 id="recent-title">Recent work</h2>'
               f'<ul class="cards cards--3">{"".join(project_card(p) for p in real)}</ul></div></section>') if real else ""
     body = (credentials_strip() + services + house_section() + projects_section() + recent + financing_band() + why_section()
-            + reviews_section() + steps_section() + areas_section())
+            + reviews_section() + steps_section() + guides_band(None) + areas_section())
     schema = [business_schema(), {"@context": "https://schema.org", "@type": "WebSite", "@id": url("/#website"), "url": url("/"), "name": C["name"],
                                   "publisher": {"@id": url("/#business")}, "inLanguage": "en-US"}]
     page("/", "Roofing, HVAC & Solar in Woburn, MA | Lumio Builders",
@@ -751,7 +753,12 @@ def build_projects():
             if PROJECTS else "")
     body = (projects_section(home=False) + real +
             '<section class="band"><div class="wrap narrow prose"><h2>More projects coming</h2><p>We are adding detailed write-ups of local jobs: the town, the scope, the materials, how long it took, the result, and photos taken with the homeowner\'s permission.</p>'
-            '<p>Want to see similar work near you? Ask us for references when you request an estimate.</p></div></section>')
+            '<p>Want to see similar work near you? Ask us for references when you request an estimate.</p>'
+            '<h2>What every project includes</h2><ul><li>A site visit before any recommendation</li><li>A written estimate with the scope, materials or equipment, and warranty terms</li>'
+            '<li>The permits required for the work</li><li>A clean job site and a final walkthrough with you</li></ul>'
+            '<h2>Explore by service</h2><ul><li><a href="/roofing/roof-replacement/">Roof replacement</a> and <a href="/roofing/roof-repair/">roof repair</a></li>'
+            '<li><a href="/hvac/heat-pumps/">Heat pumps</a> and <a href="/hvac/ductless-mini-split/">ductless mini-splits</a></li>'
+            '<li><a href="/solar/solar-panel-installation/">Solar panels</a> and <a href="/solar/solar-battery-storage/">battery storage</a></li></ul></div></section>')
     page("/projects/", "Roofing, Heat Pump & Solar Projects | Woburn, MA",
          "Roofing, heat pump and solar projects by Lumio Builders in Woburn, MA and nearby communities: the problem, the work done and photos.",
          page_hero("Projects", "Before and after examples, and documented local jobs as we add them.", trail), body, [], trail)
@@ -769,23 +776,44 @@ def simple(path, title, desc, h1, lede, name, inner, schema=(), preselect=""):
 
 
 def build_static():
-    P = e(C["partner"])
-    roles = ('<h2>Who does what on a solar project</h2>'
-             f'<p>Lumio Builders is an installer partner with {P}. When a solar project goes through {P}, more than one company may be involved. '
-             'Before you sign, your agreement should state, in writing:</p>'
-             '<ul><li>Who designs the system and provides the proposal</li><li>Who pulls the permits and submits the utility interconnection application</li>'
+    roles = ('<h2>Who does what on your project</h2>'
+             '<p>Before you sign any contract, including ours, your agreement should state in writing:</p>'
+             '<ul><li>Who designs the system and provides the proposal</li><li>Who pulls the permits</li>'
              '<li>Who installs the system</li><li>Who provides the equipment warranties and the workmanship warranty</li><li>Who you call for service</li></ul>'
              '<p>We will walk you through each item for your project.</p>')
-    simple("/massive-installer-partner/", f'{C["partner"]} Installer Partner | Solar in Woburn, MA',
-           f'Lumio Builders is an installer partner with {C["partner"]}. What it means for a solar project in Woburn, MA, and who handles permits, installation and warranty.',
-           f'Installer partner with {P}', 'What the partnership means for your solar project, and who is responsible for what.', f'{C["partner"]} partnership',
-           roles + '<p>Learn more about <a href="/solar/">solar &amp; battery</a> or <a href="/solar/solar-and-roofing/">roof + solar</a>.</p>', preselect="Solar & Battery")
+    ms_hp = "https://www.masssave.com/en/Rebates-and-Incentives/residential/air-source-heat-pumps"
+    simple("/mass-save-installer-partner/", "Mass Save Installer Partner | Heat Pumps in Woburn, MA",
+           "Lumio Builders is a Mass Save installer partner for heat pumps in Woburn, MA. How a Mass Save heat pump project works, from the assessment to the rebate.",
+           "Mass Save® installer partner", "Heat pump installation planned around Mass Save rebates and the 0% HEAT Loan.", "Mass Save partner",
+           '<h2>What it means for you</h2>'
+           '<p>Lumio Builders is a Mass Save installer partner for heat pump projects. Mass Save® is the energy-efficiency program sponsored by Massachusetts '
+           'utilities. Working with an installer who knows the program helps you plan a heat pump project that can qualify for the rebates available to your home.</p>'
+           '<p>Mass Save sets the eligibility rules and the rebate amounts, reviews each application and can change its offers. We do not set or guarantee rebates.</p>'
+           '<h2>How a Mass Save heat pump project works</h2><ol>'
+           '<li><strong>Home Energy Assessment.</strong> For whole-home heat pump rebates, Mass Save requires a no-cost Home Energy Assessment first, or one of its listed alternatives.</li>'
+           '<li><strong>Site visit.</strong> We walk your home, check the existing heating system and the electrical panel, and run a load calculation.</li>'
+           '<li><strong>Written proposal.</strong> You get the equipment by brand and model, the number of zones, the scope and the warranty terms in writing.</li>'
+           '<li><strong>Installation.</strong> We install the system, test it and show you how to use it.</li>'
+           '<li><strong>Rebate application.</strong> We tell you which documents the program asks for and help you prepare them. Mass Save reviews the application and decides the rebate.</li></ol>'
+           '<h2>Financing with the HEAT Loan</h2>'
+           '<p>Mass Save says eligible customers may receive 0% financing for qualifying upgrades, including heat pumps, through participating lenders. '
+           'See <a href="/financing/#heat-loan">financing &amp; incentives</a> for the details and official links.</p>'
+           + roles +
+           '<h2>Learn more</h2><ul><li><a href="/hvac/mass-save-rebates/">Mass Save heat pump rebates</a></li>'
+           '<li><a href="/hvac/heat-pumps/">Heat pump installation</a></li><li><a href="/hvac/ductless-mini-split/">Ductless mini-splits</a></li>'
+           f'<li>{ext_link(ms_hp, "Mass Save: air-source heat pumps")}</li></ul>',
+           [{"@context": "https://schema.org", "@type": "WebPage", "url": url("/mass-save-installer-partner/"), "about": {"@id": url("/#business")}}],
+           preselect="Heating & Cooling")
+    old = url("/mass-save-installer-partner/")
+    write("/massive-installer-partner/", f'<!doctype html><html lang="en-US"><head><meta charset="utf-8"><title>Moved</title>'
+          f'<meta name="robots" content="noindex"><link rel="canonical" href="{old}"><meta http-equiv="refresh" content="0; url=/mass-save-installer-partner/">'
+          f'</head><body><p>This page moved to <a href="/mass-save-installer-partner/">Mass Save installer partner</a>.</p></body></html>', sitemap=False)
     lic = ""
     if C["licenses"]:
         lic = "<h2>Licenses</h2><ul>" + "".join(f"<li>{e(k)}: <strong>{e(v)}</strong></li>" for k, v in C["licenses"]) + "</ul>"
         if C["insurance"]:
             lic += f"<p>{e(C['insurance'])}.</p>"
-    simple("/about/", "About Lumio Builders | Family-Owned Roofing, HVAC & Solar in Woburn, MA",
+    simple("/about/", "About Lumio Builders | Family-Owned, Woburn, MA",
            "Lumio Builders is a family-owned, Christian home improvement company in Woburn, MA, with more than six years in roofing, heating & cooling and solar.",
            "About Lumio Builders", f'A family-owned, Christian company with more than six years in the industry, serving homeowners from {e(C["city"])}, {e(C["region"])}.', "About",
            '<h2>Our story</h2>'
@@ -812,8 +840,8 @@ def build_static():
            '<a href="/solar/">solar with battery backup</a>. Because these systems meet on the roof and at the electrical panel, we help you plan them together, '
            'so each upgrade supports the next.</p>'
            + lic +
+           '<p>We are a <a href="/mass-save-installer-partner/">Mass Save installer partner</a> for heat pump projects.</p>'
            '<p>Before you hire any contractor, including us, ask for license numbers and a certificate of insurance and check them.</p>'
-           + roles +
            f'<h2>Reviews</h2>{reviews_block()}'
            f'<h2>Let’s work together</h2><p>It would be an honor to earn your trust. <a href="#estimate">Request a free estimate</a> or call us at <a href="tel:{C["phone_e164"]}">{e(C["phone"])}</a>, and a member of our family will help you plan the next step for your home.</p>'
            f'<h2>Not affiliated</h2><p>{e(C["name"])} is not affiliated with other businesses that use the name “Lumio”.</p>',
@@ -821,7 +849,12 @@ def build_static():
     simple("/reviews/", "Reviews | Lumio Builders, Woburn, MA",
            "Read Lumio Builders reviews on our Google Business Profile, and leave a review if we worked on your home.",
            "Reviews", "Read what homeowners say on Google, and share your own experience.", "Reviews",
-           reviews_block() + '<h2>Worked with us?</h2><p>Your review helps neighbors choose a contractor. You can leave one on our Google Business Profile.</p>')
+           reviews_block() + '<h2>Worked with us?</h2><p>Your review helps neighbors choose a contractor. You can leave one on our Google Business Profile.</p>'
+           '<h2>How to leave a Google review</h2><ol><li>Open our Google Business Profile using the link above.</li><li>Select <strong>Write a review</strong> and choose a star rating.</li>'
+           '<li>Tell others what we did, the town, and how the project went. Photos help too.</li></ol>'
+           '<h2>What we ask of ourselves</h2><p>As a family-owned company, our goal on every project is a customer who is fully satisfied with the work and with the experience. '
+           'If something about your project concerns you, call us at <a href="tel:' + C["phone_e164"] + '">' + e(C["phone"]) + '</a> and we will work with you to resolve it.</p>'
+           '<p>Learn more <a href="/about/">about Lumio Builders</a>, or see our <a href="/projects/">projects</a>.</p>')
     ms_heat = "https://www.masssave.com/en/Rebates-and-Incentives/residential/air-source-heat-pumps"
     ms_fin = "https://www.masssave.com/en/Rebates-and-Incentives/financing"
     simple("/financing/", "Financing & Incentives | Lumio Builders, Woburn, MA",
@@ -846,14 +879,33 @@ def build_static():
            "Lumio Builders is based in Woburn, MA and serves nearby communities for roofing, heat pumps, and solar with battery backup.",
            "Service areas", f'Based in {e(C["city"])}, {e(C["region"])}, serving nearby communities.', "Service areas",
            f'<h2>Communities we serve</h2><ul class="chips">{towns}</ul><p>Not on the list? Send the form or call and we will tell you whether we can help.</p>'
-           '<h2>Services in every area</h2><ul>' + "".join(f'<li><a href="/{p["slug"]}/">{e(p["name"])}</a>: ' + ", ".join(e(c["name"]) for c in KIDS[p["key"]]) + "</li>" for p in PILLARS) + "</ul>")
+           '<h2>Services in every area</h2><ul>' + "".join(f'<li><a href="/{p["slug"]}/">{e(p["name"])}</a>: ' + ", ".join(f'<a href="{child_path(c)}">{e(c["name"])}</a>' for c in KIDS[p["key"]]) + "</li>" for p in PILLARS) + "</ul>"
+           '<h2>Common projects in homes north of Boston</h2>'
+           '<p>Many homes in Woburn and the surrounding towns are older colonials, capes and split-levels. A few needs come up again and again:</p><ul>'
+           '<li><strong>Roofs and winter weather.</strong> Snow, ice dams and Nor\u2019easter winds are hard on shingles, flashing and ventilation. See <a href="/roofing/storm-damage/">storm damage</a> and <a href="/roofing/roof-replacement/">roof replacement</a>.</li>'
+           '<li><strong>Homes without ductwork.</strong> Houses heated by a boiler, radiators or baseboard are good candidates for <a href="/hvac/ductless-mini-split/">ductless mini-splits</a>, which add efficient heat and air conditioning.</li>'
+           '<li><strong>Rebates.</strong> Massachusetts homeowners may qualify for <a href="/hvac/mass-save-rebates/">Mass Save heat pump rebates</a> and the 0% HEAT Loan.</li>'
+           '<li><strong>Roof and solar together.</strong> If the roof is near the end of its life, replacing it before <a href="/solar/solar-and-roofing/">adding solar</a> avoids removing panels later.</li></ul>'
+           '<h2>How a project works in your town</h2><p>We visit your home, explain your options and send a written estimate with the scope, materials or equipment, and warranty terms. '
+           'Each town has its own building department, and the permits required for your project are part of the scope we describe in writing.</p>')
     email = f'<li><a href="mailto:{e(C["email"])}">{e(C["email"])}</a></li>' if C["email"] else ""
     hours = ("<li>" + " · ".join(f"{d} {o}–{c}" for d, o, c in C["hours"]) + "</li>") if C["hours"] else ""
     simple("/contact/", "Contact Lumio Builders | Free Estimate in Woburn, MA",
            "Contact Lumio Builders in Woburn, MA for a free roofing, heat pump or solar estimate. Call (774) 381-1273 or send the form.",
            "Contact us", "Call, or send the estimate form below.", "Contact",
            f'<ul class="contact-list"><li><a href="tel:{C["phone_e164"]}" data-track="phone">{ico("phone")}{e(C["phone"])}</a></li>{email}'
-           f'<li>{ico("pin")}{e(C["city"])}, {e(C["region"])}</li>{hours}</ul>',
+           f'<li>{ico("pin")}{e(C["city"])}, {e(C["region"])}</li>{hours}</ul>'
+           '<h2>What happens after you contact us</h2><ol><li><strong>We call you</strong> to understand what you need and set a time to visit.</li>'
+           '<li><strong>Site visit.</strong> We look at the roof, heating and cooling system or electrical panel, depending on the project.</li>'
+           '<li><strong>Written estimate.</strong> Scope, materials or equipment, and warranty terms, in writing.</li>'
+           '<li><strong>You decide,</strong> with no pressure to sign.</li></ol>'
+           '<h2>Helpful to have ready</h2><ul><li>Photos of the problem area, if there is one</li><li>The age of your roof or heating and cooling system, if you know it</li>'
+           '<li>A recent electric bill, for heat pump or solar projects</li><li>Any rebate or financing program you are interested in</li></ul>'
+           f'<h2>Where we work</h2><p>We are based in {e(C["city"])} and serve {", ".join(e(t) for t in C["service_areas"][1:-1])} and {e(C["service_areas"][-1])}. '
+           'See all <a href="/service-areas/">service areas</a>.</p>'
+           '<h2>Our services</h2><ul><li><a href="/roofing/">Roofing</a>: replacement, repair and storm damage</li>'
+           '<li><a href="/hvac/">Heating &amp; cooling</a>: heat pumps, ductless mini-splits and AC</li>'
+           '<li><a href="/solar/">Solar &amp; battery</a>: panels, battery storage and roof + solar</li></ul>',
            [{"@context": "https://schema.org", "@type": "ContactPage", "url": url("/contact/"), "about": {"@id": url("/#business")}}])
 
     def bare(path, title, inner, noindex=True, sitemap=False, extra=""):
@@ -861,10 +913,10 @@ def build_static():
              + f'<main id="main"><section class="page-hero"><div class="wrap narrow">{inner}</div></section></main>' + extra + footer(has_form=False))
         write(path, h, sitemap=sitemap)
     credits = "".join(f'<li>{e(a)}: {ext_link(b, "Unsplash")}</li>' for a, b in PHOTO_CREDITS)
-    bare("/photo-credits/", "Photo credits", f'<h1>Photo credits</h1><div class="prose"><p>Service photos labeled “Stock photo” are from Unsplash and used under the '
+    bare("/photo-credits/", "Photo credits", f'<h1>Photo credits</h1><div class="prose"><p>The service photos on our roofing, heating &amp; cooling and solar cards, and the home exterior photo, are from Unsplash and used under the '
          f'{ext_link("https://unsplash.com/license", "Unsplash License")}. They illustrate our services and do not show Lumio Builders projects. '
-         'Their authors do not endorse Lumio Builders.</p><ul>' + credits + '</ul><p>Images labeled “AI-generated” were created with AI as illustrations. '
-         'They do not show real homes or Lumio Builders projects.</p></div>', noindex=False, sitemap=False)
+         'Their authors do not endorse Lumio Builders.</p><ul>' + credits + '</ul><p>The home page hero, the interactive house and the heat pump and solar before-and-after examples were created with AI as illustrations. '
+         'They do not show real homes or Lumio Builders projects.</p></div>', noindex=True, sitemap=False)
     reply = e(C["response_time"]) + "." if C["response_time"] else "We will contact you using the details you provided."
     bare("/thank-you/", "Thank you", f'<h1>Thank you. We received your request.</h1><p>{reply} If it is urgent, call '
          f'<a href="tel:{C["phone_e164"]}" data-track="phone">{e(C["phone"])}</a>.</p><p><a class="btn btn--gold" href="/">Back to home</a></p>')
@@ -876,7 +928,7 @@ def build_static():
     bare("/privacy/", "Privacy Policy", f'<h1>Privacy policy</h1><div class="prose"><p>{e(C["name"])} collects the information you submit in our estimate form '
          '(service, name, phone, ZIP code, and email if you provide it) only to respond to your request. Form submissions are processed by ' + ("our website host, Netlify," if C["host"] == "netlify" else "our form service, Web3Forms,") + f' '
          f'and delivered to our team by email. We do not sell your information.</p><p>{analytics}</p><p>Our home page shows an embedded Google Map, which is loaded from Google when you scroll to it. Google’s privacy policy applies to that map.</p><p>To access or delete your information, {contact}.</p>'
-         f'<p>Last updated {datetime.date.today().strftime("%B %-d, %Y")}.</p></div>', noindex=False, sitemap=True)
+         f'<p>Last updated {datetime.date.today().strftime("%B %-d, %Y")}.</p></div>', noindex=True, sitemap=False)
 
 
 def build_meta():
@@ -924,7 +976,7 @@ def check_build():
             s = open(os.path.join(dp, f), encoding="utf-8").read()
             rel = os.path.relpath(os.path.join(dp, f), OUT)
             noindex = 'content="noindex' in s
-            expected = PREVIEW or rel in ("thank-you/index.html", "404.html")
+            expected = PREVIEW or rel in ("thank-you/index.html", "404.html", "photo-credits/index.html", "privacy/index.html", "massive-installer-partner/index.html")
             if noindex != expected:
                 bad.append(rel)
     if C["host"] == "netlify":

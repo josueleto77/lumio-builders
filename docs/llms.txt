@@ -10,7 +10,8 @@
 
 ## Heating & Cooling
 - [Heating & Cooling](https://www.lumiobuilders.com/hvac/)
-- [Heat Pumps & Mini-Splits](https://www.lumiobuilders.com/hvac/heat-pumps/)
+- [Heat Pumps](https://www.lumiobuilders.com/hvac/heat-pumps/)
+- [Ductless Mini-Splits](https://www.lumiobuilders.com/hvac/ductless-mini-split/)
 - [Mass Save Rebates](https://www.lumiobuilders.com/hvac/mass-save-rebates/)
 - [AC Installation](https://www.lumiobuilders.com/hvac/ac-installation/)
 - [AC Repair](https://www.lumiobuilders.com/hvac/ac-repair/)

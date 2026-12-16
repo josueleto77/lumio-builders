@@ -436,3 +436,4 @@ form[data-js] .step:not([data-active]) { display: none; }
 }
 @media print { .action-bar, .site-header, .band--estimate { display: none; } }
 .ba-ai { position: absolute; left: 10px; bottom: 10px; background: rgba(255,255,255,.94); color: var(--ink); font-size: .75rem; font-weight: 600; padding: 3px 8px; border-radius: 4px; pointer-events: none; }
+.hero h1 .hero-kicker { display: block; font: 700 .82rem/1.4 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; max-width: none; }

@@ -5,7 +5,7 @@ Rules for this file (see OWNER-CHECKLIST.md):
   * No prices, savings, production figures, timelines, certifications or financing
     terms unless they come from an official source that is linked on the page.
   * Incentive facts live only on the incentive pages, with a "Last reviewed" date.
-Tokens: {in_city} -> " in Woburn, MA"   {area} -> "Woburn"   {partner} -> "Massive"   {reviewed} -> REVIEWED
+Tokens: {in_city} -> " in Woburn, MA"   {area} -> "Woburn"   {reviewed} -> REVIEWED
 Body blocks: ("h2", text) | ("h3", text) | ("p", html) | ("ul", [html]) | ("ol", [html])
 """
 from posts import POSTS  # noqa: F401  (re-exported for build.py)
@@ -57,7 +57,8 @@ PILLARS = [
       ("p", "Air-source heat pumps heat and cool from one system. They come in ducted versions that use existing ductwork and ductless versions (mini-splits) for homes without ducts. Mass Save describes both on its <a href=\"https://www.masssave.com/en/for-your-home/Heat-Pumps\" target=\"_blank\" rel=\"noopener\">heat pump page</a>. We help you choose based on your home, not a sales script."),
       ("h2", "Heating & cooling services"),
       ("ul", [
-        "<a href=\"/hvac/heat-pumps/\"><strong>Heat pumps &amp; mini-splits</strong></a>: ducted and ductless, whole-home or for specific rooms.",
+        "<a href=\"/hvac/heat-pumps/\"><strong>Heat pumps</strong></a>: ducted and ductless, whole-home or for specific rooms.",
+        "<a href=\"/hvac/ductless-mini-split/\"><strong>Ductless mini-splits</strong></a>: single and multi-zone systems for homes without ductwork.",
         "<a href=\"/hvac/mass-save-rebates/\"><strong>Mass Save rebates</strong></a>: current heat pump rebate and HEAT Loan information, with official links.",
         "<a href=\"/hvac/ac-installation/\"><strong>AC installation &amp; replacement</strong></a>: central air sized with a load calculation.",
         "<a href=\"/hvac/ac-repair/\"><strong>AC repair</strong></a>: diagnosis first, price before the repair.",
@@ -85,8 +86,8 @@ PILLARS = [
         "<a href=\"/solar/solar-and-roofing/\"><strong>Roof + solar</strong></a>: a new roof and solar coordinated as one project.",
         "<a href=\"/solar/smart-incentives/\"><strong>Solar incentives</strong></a>: SMART, net metering and federal tax credit status, with official links.",
       ]),
-      ("h2", "Our partnership with {partner}"),
-      ("p", "Lumio Builders is an installer partner with {partner}. Depending on how your project is set up, design, financing, installation and warranty can involve both companies. Before you sign, your proposal should state in writing who designs the system, who pulls permits and handles the utility, who installs it, and who you call for service and warranty. Ask us and we will walk you through it."),
+      ("h2", "Who does what on your project"),
+      ("p", "Before you sign, your proposal should state in writing who designs the system, who pulls permits and handles the utility application, who installs it, and who you call for service and warranty. Ask us and we will walk you through it.")
     ],
     "faqs": [
       ("How do roof condition, shade and electricity use affect the design?", "Roof condition decides whether to replace before installing. Shade from trees or nearby buildings and the roof's orientation decide where panels make sense. Your past electricity use, and any planned changes like a heat pump or EV, decide how big the system should be."),
@@ -169,8 +170,8 @@ CHILDREN = [
   },
   # ---------------------------------------------------------------- heating & cooling
   {
-    "parent": "hvac", "slug": "heat-pumps", "name": "Heat Pumps & Mini-Splits", "service": "Heating & Cooling", "photo": "hvac",
-    "title": "Heat Pump & Mini-Split Installation in Woburn, MA",
+    "parent": "hvac", "slug": "heat-pumps", "name": "Heat Pumps", "service": "Heating & Cooling", "photo": "hvac",
+    "title": "Heat Pump Installation in Woburn, MA | Ducted & Ductless",
     "desc": "Heat pump and ductless mini-split installation in Woburn, MA and nearby towns. Ducted vs. ductless, zones, the site visit, and Mass Save rebate information.",
     "h1": "Heat pumps &amp; mini-splits in Woburn, MA",
     "lede": "Ducted and ductless heat pumps that heat and cool, sized for your home after a site visit.",
@@ -178,7 +179,7 @@ CHILDREN = [
       ("h2", "When ducted vs. ductless makes sense"),
       ("ul", [
         "<strong>Ducted</strong> can make sense when the home already has ductwork that is in good condition, reaches the rooms you need, and is sized for the airflow a heat pump requires.",
-        "<strong>Ductless mini-splits</strong> usually make sense when the home heats with baseboard, radiators or a boiler, when ducts are missing or poorly placed, or when you are adding comfort to specific rooms or an addition.",
+        "<a href=\"/hvac/ductless-mini-split/\"><strong>Ductless mini-splits</strong></a> usually make sense when the home heats with baseboard, radiators or a boiler, when ducts are missing or poorly placed, or when you are adding comfort to specific rooms or an addition.",
         "<strong>A mix</strong> is common: a ducted system for one floor and ductless heads where ducts cannot reach.",
       ]),
       ("h2", "What changes the number of zones"),
@@ -199,6 +200,43 @@ CHILDREN = [
       ("Can a heat pump heat my home in a Massachusetts winter?", "Cold-climate heat pumps are designed for it. Whether yours can be the only heat source depends on the load calculation, the equipment chosen and how well the home is insulated. We explain this in the proposal."),
       ("Will my electrical panel need an upgrade?", "Sometimes. We check the panel at the site visit. Mass Save also notes that panel upgrades may be needed in some homes."),
       ("Do you install specific brands?", "Equipment is chosen for your home and listed by brand and model in the written proposal."),
+    ],
+  },
+  {
+    "parent": "hvac", "slug": "ductless-mini-split", "name": "Ductless Mini-Splits", "service": "Heating & Cooling", "photo": "hvac",
+    "title": "Ductless Mini-Split Installation in Woburn, MA",
+    "desc": "Ductless mini-split heat pump installation in Woburn, MA: single and multi-zone systems for homes with baseboard, radiators or no ducts. Free written estimate.",
+    "h1": "Ductless mini-split installation in Woburn, MA",
+    "lede": "Efficient heating and cooling, room by room, for homes without ductwork.",
+    "body": [
+      ("p", "A ductless mini-split is a heat pump that moves heat through a small refrigerant line instead of ducts. One outdoor unit connects to one or more indoor units, and each indoor unit heats and cools its own zone with its own thermostat. It is one of the most common heat pump upgrades in Massachusetts homes, because many of them heat with baseboard, radiators or a boiler and have no ductwork for central air."),
+      ("h2", "When a mini-split is a good fit"),
+      ("ul", [
+        "The home heats with electric baseboard, hot-water baseboard, radiators or a boiler",
+        "You want air conditioning without adding ductwork",
+        "A room is always too hot or too cold: a sunroom, a finished attic, a basement or an addition",
+        "You want to lower heating costs with an efficient heat pump while keeping your boiler as backup",
+      ]),
+      ("h2", "Single-zone or multi-zone"),
+      ("p", "A <strong>single-zone</strong> system pairs one outdoor unit with one indoor unit, which works well for one room or an open area. A <strong>multi-zone</strong> system connects several indoor units to one outdoor unit, or uses more than one outdoor unit, so each area can be set to its own temperature. The number of zones comes from the load calculation and how you use each space."),
+      ("h2", "Types of indoor units"),
+      ("ul", [
+        "<strong>Wall-mounted heads:</strong> the most common choice, mounted high on a wall.",
+        "<strong>Ceiling cassettes:</strong> set into the ceiling for a lower profile.",
+        "<strong>Floor consoles:</strong> mounted low, often where a radiator used to be.",
+        "<strong>Concealed or slim-ducted units:</strong> hidden in a closet, attic or soffit, serving one or two nearby rooms with short ducts.",
+      ]),
+      ("h2", "Outdoor unit placement in New England"),
+      ("p", "The outdoor unit needs airflow, a clear path for the refrigerant lines and protection from snow and ice. We plan the location at the site visit, raising it on a stand or wall bracket where needed, and choose a line-set route that is neat on the outside of the house."),
+      ("h2", "Rebates and financing"),
+      ("p", "Mass Save offers rebates for qualifying air-source heat pumps, and eligible customers may finance qualifying upgrades with the 0% HEAT Loan. Rules differ for whole-home and partial-home systems. See <a href=\"/hvac/mass-save-rebates/\">Mass Save heat pump rebates</a> and <a href=\"/financing/\">financing &amp; incentives</a>."),
+      ("h2", "Care after installation"),
+      ("p", "Mini-splits need little maintenance. Clean the indoor filters regularly, keep the outdoor unit clear of snow and leaves, and schedule periodic professional service. Our <a href=\"/blog/hvac-maintenance-schedule/\">HVAC maintenance schedule</a> has a simple checklist."),
+    ],
+    "faqs": [
+      ("Can a ductless mini-split heat my whole house in winter?", "Cold-climate mini-splits are designed for Massachusetts winters. Whether they can be your only heat depends on the load calculation, the number of zones and how well the home is insulated. Many homeowners keep their existing boiler as backup."),
+      ("How long does a mini-split installation take?", "It depends on the number of zones and the electrical work needed. We give you an expected schedule in the written proposal."),
+      ("Is a mini-split the same as a heat pump?", "Yes. A ductless mini-split is a type of air-source heat pump. Ducted heat pumps use ductwork instead. See <a href=\"/hvac/heat-pumps/\">heat pumps</a> to compare."),
     ],
   },
   {
@@ -288,8 +326,9 @@ CHILDREN = [
       ("p", "We size the system from your past electric bills. If you plan to add a heat pump, an EV or other electric equipment, tell us, because it changes how much electricity you will use."),
       ("h2", "Who handles permits and the utility"),
       ("p", "A solar project needs a building and electrical permit and an interconnection application with your utility before the system can be turned on. Your proposal states who submits each one and who you contact along the way."),
-      ("h2", "Our partnership with {partner}"),
-      ("p", "Lumio Builders is an installer partner with {partner}. When a project goes through {partner}, your agreement should list who designs the system, who installs it, and who provides the equipment and workmanship warranties and service. We will walk you through that before you sign."),
+      ("h2", "Who does what"),
+      ("p", "Your agreement should list who designs the system, who installs it, and who provides the equipment and workmanship warranties and service. We will walk you through that before you sign."),
+
       ("h2", "Incentives"),
       ("p", "Massachusetts incentives and the federal tax credit have changed. See <a href=\"/solar/smart-incentives/\">solar incentives</a> for official links and what we could and could not verify."),
     ],
@@ -336,7 +375,7 @@ CHILDREN = [
         "Inspections and utility approval to turn the system on",
       ]),
       ("h2", "Who coordinates the crews?"),
-      ("p", "We do the roofing. For solar installed through our {partner} partnership, your agreement names who installs the solar. You get one point of contact at Lumio Builders for scheduling between the two."),
+      ("p", "We do the roofing. For the solar part, your agreement names who installs it and who provides each warranty. You get one point of contact at Lumio Builders for scheduling between the two."),
       ("h2", "Which warranties apply?"),
       ("ul", ["The roofing manufacturer's warranty on roofing materials", "The roofing workmanship warranty", "The solar equipment warranties from the panel, inverter and racking manufacturers", "The solar installation workmanship warranty, and who provides it", "How roof penetrations for solar are covered"]),
       ("p", "All of these should be in writing before you sign. Ask us for each one by name."),
